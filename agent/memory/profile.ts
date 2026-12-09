@@ -1,5 +1,5 @@
 import { defineMemory } from "eve/memory";
-import { fileMemory } from "eve/memory/file";
+import { fileMemory, inMemory } from "eve/memory/file";
 import { vercelBlob } from "eve/memory/file/vercel";
 import {
   preserveProfileMemoryCancellation,
@@ -14,7 +14,7 @@ const provider = preserveProfileMemoryCancellation(
     ? fileMemory({
         backend: vercelBlob(backend.options),
       })
-    : fileMemory(),
+    : fileMemory({ backend: inMemory() }),
 );
 
 export default defineMemory({
